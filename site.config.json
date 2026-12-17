@@ -1,0 +1,7 @@
+{
+  "note": "Which Supramono product this site belongs to. Written when Supramono creates the repository; the build pipeline's environment (SUPRAMONO_API_URL, SUPRAMONO_PUBLIC_KEY, PRODUCT_SLUG) wins over these values. The public key is safe to commit: it identifies the product on the read-only public content API.",
+  "product_name": "",
+  "product_slug": "",
+  "supramono_api_url": "https://supramono.com",
+  "supramono_public_key": ""
+}

@@ -74,6 +74,11 @@ export interface Brand {
   /** Set only while the product requires Cloudflare Turnstile on its forms
       (#870); render the widget and post its token as `turnstile_token`. */
   turnstile_site_key?: string;
+  /** Public client-side tracking IDs (#881), "" where unset. */
+  google_analytics_id?: string;
+  meta_pixel_id?: string;
+  google_ads_conversion_id?: string;
+  google_ads_conversion_label?: string;
 }
 
 export interface SiteManifest {

@@ -1,0 +1,7 @@
+{
+  "note": "Where the site reads this product's model on RealNet. Empty api_url or site_key = RealNet is off and the site is Supramono-only. The site key is public by design (it says which App is asking, reads only what a visitor may read and never writes). site_url is the organisation's own host (https://<org>.virtualspace.io): embeds are called on it. app_url is the App's own host, when it has one (search.json, share pages).",
+  "api_url": "",
+  "site_key": "",
+  "site_url": "",
+  "app_url": ""
+}

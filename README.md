@@ -38,6 +38,19 @@ Product Settings → Integrations in Supramono.
 - `npm run build` also generates `sitemap.xml` + `robots.txt` from your
   published content.
 
+## Optional: RealNet content
+
+If your product's own model lives on RealNet, fill in `realnet.config.json`
+(`api_url`, `site_key`) and read it with `src/lib/realnet/` at build time.
+Left empty, RealNet is off and nothing else changes. See `CLAUDE.md`.
+
+## Where this repository lives
+
+Either on GitHub (connect it in Product Settings → Website) or in AWS
+CodeCommit, created for you by Supramono ("Create website repository"),
+already filled from this template with `site.config.json` naming your
+product. Both build and deploy the same way on every push.
+
 ## For AI coding agents
 
 See `CLAUDE.md` / `AGENTS.md`. Copy `.mcp.json.example` to `.mcp.json` and

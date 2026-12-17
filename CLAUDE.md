@@ -18,6 +18,9 @@ and leads all live there and are reachable through APIs described below.
   an automatic rebuild, so pages stay fresh without a server.
 - `npm run dev` to develop, `npm run build` → `out/`. Every push to the
   configured branch triggers a Supramono build+deploy automatically.
+- `site.config.json` names the Supramono product (slug, public key); it is
+  written when Supramono creates the repository, and the pipeline's
+  environment wins over it.
 - `src/lib/supramono/` is the vendored SDK — read it before writing any
   API call by hand. Extend it in place; the customer owns this code.
 - Because there is no runtime server: no API routes, no middleware, no
@@ -97,6 +100,31 @@ Copy `.mcp.json.example` → `.mcp.json`, insert the API token. You then get
 typed tools (`list_blog_posts`, `create_blog_post`, `update_landing_page`,
 `list_leads`, `generate_asset`, …) for the entire platform — use them to
 read real content while building UI, or to create content the site needs.
+
+## RealNet as a second content source (optional)
+
+Supramono is the CMS for marketing content (blog, pages, brand, leads).
+A product whose own model lives on **RealNet** (`realnet.virtualspace.io`:
+typed items, pages and files in the product's organisation) can read that
+too, through a RealNet App's public content API.
+
+- **Off by default.** It turns on when `realnet.config.json` names an
+  `api_url` and a `site_key` (or the `REALNET_*` environment does;
+  `next.config.mjs` bridges both). The site key is public by design: it
+  says which App is asking, reads only what a visitor may read, never writes.
+- `src/lib/realnet/index.ts` is the client: `getManifest`, `listPages` /
+  `getPage`, `listItems` / `getItem`, `listTwins`, `exportItems(type)`
+  (every public item of a type), `fileUrl`, `embedUrl`, and `search` /
+  `shareUrl` when the App has its own host (`app_url`).
+- Read at **build time** in server components through `realnetOr(read,
+  fallback)`, which never fails a build: RealNet off, unreachable or empty
+  gives the fallback. A change on RealNet reaches the site on the next build.
+- `components/RealscapeFrame.tsx` shows an item in Realscape (RealNet's 3D
+  viewer) on request; build its `src` with `realnet.embedUrl("realscape", id)`.
+  The App must list this site's origin in `ui.cors_origins` and
+  `ui.frame_ancestors`.
+- Only attributes a type marks "read by: public" are in an item's `values`.
+  Writing to RealNet is never done from this site.
 
 ## Dynamic CMS pages (section registry)
 

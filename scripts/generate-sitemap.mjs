@@ -3,15 +3,26 @@
 //
 // Your custom site OWNS sitemap.xml and robots.txt on its domain — the
 // Supramono platform stops serving them once the site is live.
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+
+// site.config.json carries the values Supramono wrote when it created the
+// repository; the environment wins.
+let siteConfig = {};
+try {
+  siteConfig = JSON.parse(readFileSync(new URL("../site.config.json", import.meta.url), "utf8"));
+} catch {
+  /* optional */
+}
 const API_URL =
   process.env.SUPRAMONO_API_URL ||
   process.env.NEXT_PUBLIC_SUPRAMONO_API_URL ||
+  siteConfig.supramono_api_url ||
   "https://supramono.com";
 const SITE_KEY =
-  process.env.SUPRAMONO_PUBLIC_KEY || process.env.NEXT_PUBLIC_SUPRAMONO_PUBLIC_KEY;
+  process.env.SUPRAMONO_PUBLIC_KEY ||
+  process.env.NEXT_PUBLIC_SUPRAMONO_PUBLIC_KEY ||
+  siteConfig.supramono_public_key;
 const SITE_ORIGIN = process.env.SITE_ORIGIN || ""; // e.g. https://acme.supramono.com
-
-import { mkdirSync, writeFileSync } from "node:fs";
 
 async function main() {
   if (!SITE_KEY) {
